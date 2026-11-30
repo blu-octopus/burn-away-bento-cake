@@ -25,11 +25,11 @@ No app. No account. No database. The whole cake lives in the link.
 
 ### For the person sending
 1. **Bake**: pick a shape (round, heart, square), frosting and piping.
-2. **Secret**: write your message, choose the lettering, ink, a sticker and a signature.
-3. **Cover**: the sugar sheet on top that burns away. Use art, your own photo, or piped words, then stamp stickers anywhere on it.
-4. **Decorate**: bows, cherries, strawberries, pearls, sprinkles and a candle.
+2. **Cover**: the sugar sheet on top that burns away. Use art, your own photo, or piped words, then stamp stickers anywhere on it.
+3. **Decorate**: bows, cherries, strawberries, pearls, sprinkles and a candle.
+4. **Secret**: write the message hidden under the cover, choose the lettering, ink, a sticker and a signature.
 5. **Package**: names, box and ribbon. Optional **unlock time** (a countdown until then) and **passcode** (numbers only, with your own question).
-6. **Send**: share the link, send it straight to Messages / WhatsApp / Snapchat / IG, or save the poster with its QR code. You can preview it exactly as they’ll see it first.
+6. **Send**: share the link, send it straight to Messages / WhatsApp / Snapchat / IG, or save the poster with its QR code. You can preview it exactly as they’ll see it first, and check **my cakes** (`/sent`) later to see whether they’ve opened it.
 
 <img src="docs/send.png" alt="The send step: the cake boxed up with a ribbon and gift tag, next to a poster with a QR code and share buttons" width="820" />
 
@@ -42,7 +42,8 @@ Open the link → (countdown) → (passcode) → tap the box → swipe a match �
 - `?d=` holds the design, compressed with lz-string. The server reads it to draw the link preview card (a closed box, never the secret).
 - `#…` holds the secret. Browsers never send the part after `#` to a server, so the message never reaches us.
 - With a passcode, the secret is encrypted on the sender’s device (AES-GCM, key from PBKDF2) before it goes into the link.
-- Photos are resized in the browser and stored in Vercel Blob so the link can show them.
+- Photos are resized in the browser and stored in Vercel Blob so the link can show them. They expire on their own after 180 days (`ttlDays`); `scripts/expire-old-photos.mts` applies the same expiry to photos uploaded before that.
+- Each link carries a random track id. When the cake is burnt open, the receiver’s browser drops an empty `opened/<id>.json` marker in Blob (also 180 days). The sender’s **my cakes** list lives in their own localStorage and asks `/api/opened` which markers exist. No database.
 - A burnt cake stays burnt on that device (localStorage). Anyone else with the link gets their own burn, so a whole group chat can open the same cake.
 
 Because everything is in the link, **old links keep working after new deploys**. A deploy changes how cakes are drawn, not what’s in them.
@@ -54,6 +55,8 @@ Because everything is in the link, **old links keep working after new deploys**.
 | `/c?d=…#…` | opening a cake |
 | `/api/og` | per-link preview image (iMessage, Discord, etc.) |
 | `/api/upload` | short-lived upload tokens for Vercel Blob |
+| `/sent` | my cakes: cakes sent from this browser and whether they’ve been opened |
+| `/api/opened` | records and checks the “they opened it” markers |
 | `/api/subscribe` | optional “tell me when new cakes drop” mailing list (Resend) |
 | `/privacy`, `/credits` | privacy policy and assets used |
 
@@ -64,12 +67,12 @@ Because everything is in the link, **old links keep working after new deploys**.
 - **[Paperlab](https://github.com/NourMtir0722/Paperlab)** for the burn: paper damage simulation, fluid flames, embers, ash and synthesized fire sound
 - **capy-ui** for the capybara chef and a few controls
 - Canvas-drawn keepsakes (posters, photo strip, QR) and a Web Share sheet for posting
-- Vercel hosting, Vercel Blob for photos, Resend for the optional mailing list
+- Vercel hosting, Vercel Blob for photos and opened markers, Vercel Web Analytics (cookieless; query and `#` are stripped before sending), Resend for the optional mailing list
 
 ### Performance
 The 3D adapts to the device: pixel ratio is capped and lowered automatically on slow machines, shadows and bloom turn off when frames drop, the heavy fluid fire falls back to lighter flames mid-burn if needed, phones get a lighter landing demo, and canvases stop rendering when scrolled out of view.
 
-**Render tiers.** Each browser remembers how much 3D it can take: `full` (desktop), `lite` (phones: no shadow maps or bloom, pixel ratio 1), and `flat` (no WebGL: 2D cake previews and a 2D canvas burn). If the GPU drops the WebGL context (Chrome’s sad-face canvas) or the scene errors, the page steps down a tier and redraws, so a cake can always be opened. Force a tier with `?render=full|lite|flat` for testing.
+**Render tiers.** Each browser remembers how much 3D it can take: `full` (desktop), `lite` (phones: no shadow maps or bloom, pixel ratio 1), and `flat` (no WebGL: a hand-drawn 2.5D cake and bento box on a 2D canvas, in the same outlined style, that you swipe to turn from top-down to side view, with a cellular burn on its top). If the GPU drops the WebGL context (Chrome’s sad-face canvas) or the scene errors, the page steps down a tier and redraws, so a cake can always be opened. Force a tier with `?render=full|lite|flat` for testing.
 
 ## Run it locally
 
