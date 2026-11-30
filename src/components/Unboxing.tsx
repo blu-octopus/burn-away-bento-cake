@@ -32,6 +32,8 @@ export interface UnboxingProps {
   /** 'real' remembers the burn on this device; 'preview' and 'demo' never do */
   mode: 'real' | 'preview' | 'demo'
   storageKey?: string
+  /** the link's tracking id: lets the sender see it was opened */
+  trackId?: string
   link?: string
   onClose?: () => void
 }
@@ -77,7 +79,7 @@ const HINTS: Partial<Record<Phase, string>> = {
   burning: RECEIVER.burning,
 }
 
-export function Unboxing({ design, secret: initialSecret, sealed, previewSecret, mode, storageKey, link, onClose }: UnboxingProps) {
+export function Unboxing({ design, secret: initialSecret, sealed, previewSecret, mode, storageKey, trackId, link, onClose }: UnboxingProps) {
   const saved = useMemo(() => (mode === 'real' ? loadSaved(storageKey) : null), [mode, storageKey])
   const locked = !!design.pack.unlockAt && new Date(design.pack.unlockAt).getTime() > Date.now()
   const [phase, setPhase] = useState<Phase>(saved ? 'revealed' : locked ? 'waiting' : 'boxed')
@@ -211,6 +213,19 @@ export function Unboxing({ design, secret: initialSecret, sealed, previewSecret,
     haptic.reveal()
     setTimeout(() => snap(3), 1100)
   }
+
+  // tell the sender it was opened — once per device, only for real cakes
+  useEffect(() => {
+    if (mode !== 'real' || phase !== 'revealed' || !trackId) return
+    const k = `secret-cake:told:${trackId}`
+    try {
+      if (localStorage.getItem(k)) return
+      localStorage.setItem(k, '1')
+    } catch {
+      /* fine */
+    }
+    void fetch('/api/opened', { method: 'POST', headers: { 'content-type': 'application/json' }, body: JSON.stringify({ id: trackId }), keepalive: true }).catch(() => {})
+  }, [mode, phase, trackId])
 
   // remember the burn on this device, so the cake stays opened
   useEffect(() => {
