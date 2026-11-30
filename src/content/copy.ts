@@ -7,7 +7,7 @@
  */
 
 /** Where feedback goes (a Google Form). */
-export const FEEDBACK_URL = 'https://forms.gle/VsL4QpCcDT5QyR8w9'
+export const FEEDBACK_URL = 'https://forms.gle/CbNQSuuF2dbNGoyu8'
 export const MADE_BY_URL = 'https://github.com/blu-octopus'
 
 export const LANDING = {

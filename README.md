@@ -4,7 +4,7 @@
 
 **Bake a tiny bento cake. Hide a secret inside. Let them burn it open.**
 
-[**▶ Bake one now**](https://burn-away-bento-cake.vercel.app) · [Send feedback](https://forms.gle/VsL4QpCcDT5QyR8w9) · [Privacy](https://burn-away-bento-cake.vercel.app/privacy)
+[**▶ Bake one now**](https://burn-away-bento-cake.vercel.app) · [Report a bug](https://forms.gle/CbNQSuuF2dbNGoyu8) · [Privacy](https://burn-away-bento-cake.vercel.app/privacy)
 
 <img src="docs/landing.png" alt="The landing page: a mint chocolate polka-dot site with the operation: secret cake logo and a spinning 3D bento cake" width="820" />
 
@@ -115,7 +115,7 @@ src/
 
 ## Feedback
 
-Found a bug or have an idea? **[Tell me here](https://forms.gle/VsL4QpCcDT5QyR8w9)** or [open an issue](https://github.com/blu-octopus/burn-away-bento-cake/issues).
+Found a bug or have an idea? **[Tell me here](https://forms.gle/CbNQSuuF2dbNGoyu8)** or [open an issue](https://github.com/blu-octopus/burn-away-bento-cake/issues).
 
 ## Credits
 

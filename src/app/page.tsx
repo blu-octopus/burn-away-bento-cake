@@ -189,7 +189,7 @@ export default function Home() {
           <nav aria-label="help">
             <h3 className="mono">{LANDING.footerHelp}</h3>
             <a href="#faq">faq</a>
-            <a href={FEEDBACK_URL}>send feedback</a>
+            <a href={FEEDBACK_URL}>report a bug</a>
             <a href="https://github.com/blu-octopus/burn-away-bento-cake/issues">report a problem</a>
             <a href={MADE_BY_URL}>made by me</a>
           </nav>
