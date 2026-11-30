@@ -1,6 +1,8 @@
 import { handleUpload, type HandleUploadBody } from '@vercel/blob/client'
 import { NextResponse } from 'next/server'
 
+const PHOTO_TTL_DAYS = 180
+
 /**
  * Hands the browser a short-lived token to put ONE top-sheet photo straight
  * into Vercel Blob. Photos are resized client-side first; this caps them again.
@@ -18,6 +20,8 @@ export async function POST(request: Request): Promise<NextResponse> {
         allowedContentTypes: ['image/webp', 'image/jpeg', 'image/png'],
         maximumSizeInBytes: 1.5 * 1024 * 1024,
         addRandomSuffix: true,
+        // photos clean themselves up: Vercel Blob deletes them 180 days after upload
+        ttlDays: PHOTO_TTL_DAYS,
       }),
       onUploadCompleted: async () => {},
     })
