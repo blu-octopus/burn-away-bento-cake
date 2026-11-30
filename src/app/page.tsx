@@ -35,7 +35,7 @@ export default function Home() {
       <header className={`lace-bottom ${styles.header}`}>
         <div className={styles.headerIn}>
           <a href="/" className={styles.brand} aria-label="operation: secret cake — home">
-            <Logo size={24} />
+            <Logo size={20} mini />
           </a>
           <nav className={styles.navLinks} aria-label="sections">
             <a href="#how">{LANDING.howTitle}</a>
@@ -53,7 +53,7 @@ export default function Home() {
             <h1 className={`${styles.heroLogo} ${styles.rise}`}>
               <span className="sr-only">operation: secret cake</span>
               <span aria-hidden>
-                <Logo size="clamp(36px, 10.5vw, 78px)" />
+                <Logo size="clamp(30px, 10.3cqi, 78px)" />
               </span>
             </h1>
             <p className={`on-dots ${styles.lede} ${styles.rise}`} style={{ animationDelay: '140ms' }}>

@@ -22,7 +22,7 @@ export default function Credits() {
     <>
       <header className={`lace-bottom ${styles.header}`}>
         <a href="/" aria-label="operation: secret cake — home">
-          <Logo size={22} />
+          <Logo size={20} mini />
         </a>
       </header>
       <main className={styles.page}>

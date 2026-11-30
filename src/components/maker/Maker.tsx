@@ -176,7 +176,7 @@ export default function Maker() {
     <div className={styles.maker}>
       <header className={`lace-bottom ${styles.header}`}>
         <a href="/" className={styles.logo} aria-label="operation: secret cake — home">
-          <Logo size={20} />
+          <Logo size={18} mini />
         </a>
 
       </header>

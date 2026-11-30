@@ -28,14 +28,18 @@ const _faceUnused = (cx: number, cy: number, s = 1) => `
   <path d="M${cx - 3.5 * s} ${cy + 3 * s} Q${cx} ${cy + 7 * s} ${cx + 3.5 * s} ${cy + 3 * s}" fill="none" stroke="${INK}" stroke-width="${2.4 * s}" stroke-linecap="round"/>
   <ellipse cx="${cx - 15 * s}" cy="${cy + 5 * s}" rx="${4 * s}" ry="${2.4 * s}" fill="#ff9db8" opacity=".85"/><ellipse cx="${cx + 15 * s}" cy="${cy + 5 * s}" rx="${4 * s}" ry="${2.4 * s}" fill="#ff9db8" opacity=".85"/>`
 
-/** A tidy ribbon bow: rounded loops with a fold, a soft knot and notched tails. */
-const bowBody = (fill: string, ink: string, knot: string) => `
-  <path d="M47 58 C44 68 38 80 30 90 L39 88 L42 96 C48 84 52 70 53 60 Z" fill="${fill}" stroke="${ink}" stroke-width="3" stroke-linejoin="round"/>
-  <path d="M53 58 C56 68 62 80 70 90 L61 88 L58 96 C52 84 48 70 47 60 Z" fill="${fill}" stroke="${ink}" stroke-width="3" stroke-linejoin="round"/>
-  <path d="M50 48 C42 36 30 24 17 27 C6 30 6 54 17 60 C29 66 43 58 50 52 Z" fill="${fill}" stroke="${ink}" stroke-width="3" stroke-linejoin="round"/>
-  <path d="M50 48 C58 36 70 24 83 27 C94 30 94 54 83 60 C71 66 57 58 50 52 Z" fill="${fill}" stroke="${ink}" stroke-width="3" stroke-linejoin="round"/>
-  <path d="M47 49 C38 44 28 42 21 46 M53 49 C62 44 72 42 79 46" fill="none" stroke="${ink}" stroke-width="2.2" stroke-linecap="round" opacity=".45"/>
-  <rect x="42.5" y="41" width="15" height="18" rx="6.5" fill="${knot}" stroke="${ink}" stroke-width="3"/>`
+/**
+ * A coquette bow: wide rounded loops gathered with two crease lines each,
+ * a small cinched knot, and slender wavy tails with notched ends.
+ */
+const bowBody = (fill: string, ink: string, knot: string, crease = 'rgba(74,47,37,.4)') => `
+  <path d="M46 55 C43 63 38 71 34 78 C31 84 28 89 24 94 L31.5 92 L34 98 C38 89 42 81 45.5 73 C48.5 66 50.5 60 51 56 Z" fill="${fill}" stroke="${ink}" stroke-width="3" stroke-linejoin="round"/>
+  <path d="M 54 55 C 57 63 62 71 66 78 C 69 84 72 89 76 94 L 68.5 92 L 66 98 C 62 89 58 81 54.5 73 C 51.5 66 49.5 60 49 56 Z" fill="${fill}" stroke="${ink}" stroke-width="3" stroke-linejoin="round"/>
+  <path d="M44 44 C34 29 15 21 8 32 C2 42 8 57 21 58 C31 59 39 54 44 50 Z" fill="${fill}" stroke="${ink}" stroke-width="3" stroke-linejoin="round"/>
+  <path d="M 56 44 C 66 29 85 21 92 32 C 98 42 92 57 79 58 C 69 59 61 54 56 50 Z" fill="${fill}" stroke="${ink}" stroke-width="3" stroke-linejoin="round"/>
+  <path d="M43 46 C35 40 26 38 19 41 M43 49 C36 51 29 53 24 56" fill="none" stroke="${crease}" stroke-width="2.4" stroke-linecap="round"/>
+  <path d="M 57 46 C 65 40 74 38 81 41 M 57 49 C 64 51 71 53 76 56" fill="none" stroke="${crease}" stroke-width="2.4" stroke-linecap="round"/>
+  <rect x="42.5" y="40.5" width="15" height="17" rx="7" fill="${knot}" stroke="${ink}" stroke-width="3"/>`
 
 export const STICKERS: StickerDef[] = [
   {
@@ -60,7 +64,7 @@ export const STICKERS: StickerDef[] = [
   {
     id: 'bow',
     label: 'bow',
-    svg: svg(bowBody('#f08aa3', INK, '#e86a8a') + `<path d="M24 38 C27 33 32 31 37 32" stroke="#fff" stroke-width="3" fill="none" stroke-linecap="round" opacity=".8"/>`),
+    svg: svg(bowBody('#f5a3b7', INK, '#ec7f9b') + `<path d="M13 41 C14 36 17 33 22 32" stroke="#fff" stroke-width="3" fill="none" stroke-linecap="round" opacity=".9"/>`),
   },
   {
     id: 'heart',
@@ -228,7 +232,7 @@ STICKERS.push(
   {
     id: 'dotbow',
     label: 'polka bow',
-    svg: svg(`<defs>${dots('pdB', '#5b3a2e', '#9fe1d1', 1.8, 7)}</defs>` + bowBody('url(#pdB)', '#5b3a2e', '#5b3a2e')),
+    svg: svg(`<defs>${dots('pdB', '#5b3a2e', '#a6e5d5', 1.6, 9)}</defs>` + bowBody('url(#pdB)', '#5b3a2e', '#6b4334', 'rgba(74,47,37,.55)') + `<path d="M13 41 C14 36 17 33 22 32" stroke="#fff" stroke-width="3" fill="none" stroke-linecap="round" opacity=".9"/>`),
   },
   {
     id: 'dotheart',

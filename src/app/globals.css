@@ -240,6 +240,8 @@ html { scroll-behavior: smooth; scroll-padding-top: 84px; }
   -webkit-text-stroke: calc(var(--logo-size) * .16) #fff; paint-order: stroke fill;
   
 }
+.logo-mini { display: inline-flex; align-items: center; gap: calc(var(--logo-size) * .35); font-family: var(--body); font-weight: 700; font-size: var(--logo-size); line-height: 1; letter-spacing: -.01em; white-space: nowrap; }
+.logo-mini img { width: calc(var(--logo-size) * 1.35); height: auto; rotate: -10deg; }
 .logo-secret { color: var(--choco); }
 .logo-cake { color: var(--teal); }
 
