@@ -56,7 +56,7 @@ export default function Receiver({ d }: { d: string }) {
   return (
     <>
       <InAppNudge />
-      <Unboxing design={pub.design} secret={frag.secret} sealed={frag.sealed} mode="real" storageKey={cakeKey(d)} />
+      <Unboxing design={pub.design} secret={frag.secret} sealed={frag.sealed} mode="real" storageKey={cakeKey(d)} trackId={pub.t} />
     </>
   )
 }

@@ -41,6 +41,7 @@ export default function Home() {
             <a href="#how">{LANDING.howTitle}</a>
             <a href="#case">cakes</a>
             <a href="#faq">{LANDING.faqRibbon}</a>
+            <a href="/sent">my cakes</a>
           </nav>
         </div>
       </header>
@@ -183,6 +184,7 @@ export default function Home() {
             <a href="/bake">bake a cake</a>
             <a href="#case">premade cakes</a>
             <a href="#how">how it works</a>
+            <a href="/sent">my cakes</a>
           </nav>
           <nav aria-label="help">
             <h3 className="mono">{LANDING.footerHelp}</h3>

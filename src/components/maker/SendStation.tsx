@@ -3,7 +3,8 @@
 import QRCode from 'qrcode'
 import { useEffect, useRef, useState } from 'react'
 import { haptic, sfx } from '@/lib/feel'
-import { buildLink } from '@/lib/link'
+import { buildLink, newTrackId } from '@/lib/link'
+import { saveSentCake } from '@/lib/sent'
 import { hostPhoto } from '@/lib/photo'
 import { canvasBlob, downloadBlob, qrDataUrl, senderPoster, shareImage } from '@/lib/poster'
 import { Checkbox } from '@/capy'
@@ -74,8 +75,10 @@ export function SendStation({
         }
         stage = 'sealing the secret'
         setStatus(SEND.sealing)
-        const url = await buildLink(design, draft.secret, draft.usePasscode ? draft.passcode : undefined)
+        const trackId = newTrackId()
+        const url = await buildLink(design, draft.secret, draft.usePasscode ? draft.passcode : undefined, trackId)
         setLink(url)
+        saveSentCake({ id: trackId, to: design.pack.to, title: design.pack.title, link: url, sentAt: new Date().toISOString() })
         setQrOk(!!(await qrDataUrl(url, 64)))
         stage = 'drawing the poster'
         setStatus(SEND.poster)
@@ -260,6 +263,9 @@ export function SendStation({
           </div>
 
           <div className="row" style={{ justifyContent: 'center', marginTop: 6 }}>
+            <a className="btn ghost" href="/sent">
+              {SEND.myCakes}
+            </a>
             <button className="btn ghost" onClick={onEdit}>
               <PencilIcon className="ico" aria-hidden /> keep editing
             </button>

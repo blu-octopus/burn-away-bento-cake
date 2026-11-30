@@ -13,6 +13,8 @@ export interface PublicPayload {
   design: CakeDesign
   /** true when the fragment is encrypted with a passcode */
   locked?: boolean
+  /** random id used only to tell the sender "they opened it" (see /api/opened) */
+  t?: string
 }
 
 export type SecretPayload = { kind: 'plain'; secret: Secret } | { kind: 'sealed'; blob: string }
@@ -115,9 +117,17 @@ export function siteUrl(): string {
   return 'http://localhost:3000'
 }
 
-export async function buildLink(design: CakeDesign, secret: Secret, passcode?: string): Promise<string> {
+/** A random, unguessable id for the "opened" signal. Not tied to anyone. */
+export function newTrackId(): string {
+  const bytes = crypto.getRandomValues(new Uint8Array(12))
+  return Array.from(bytes, (b) => (b % 36).toString(36)).join('') + Date.now().toString(36).slice(-4)
+}
+
+export const TRACK_ID_RE = /^[a-z0-9]{12,32}$/
+
+export async function buildLink(design: CakeDesign, secret: Secret, passcode?: string, trackId?: string): Promise<string> {
   const locked = !!passcode
-  const d = encodePublic({ v: 1, design, locked: locked || undefined })
+  const d = encodePublic({ v: 1, design, locked: locked || undefined, t: trackId })
   const frag = locked ? await sealSecret(secret, passcode!) : encodeSecretPlain(secret)
   return `${siteUrl()}/c?d=${d}#${frag}`
 }
