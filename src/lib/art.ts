@@ -254,6 +254,54 @@ STICKERS.push(
   },
 )
 
+/** More y2k mint-choco stamps. */
+STICKERS.push(
+  {
+    id: 'cookie',
+    label: 'choco chip cookie',
+    svg: svg(`<circle cx="50" cy="50" r="40" fill="#d9a56a" stroke="#5b3a2e" stroke-width="3"/>
+      <circle cx="50" cy="50" r="33" fill="none" stroke="#c48c52" stroke-width="2" stroke-dasharray="3 6" opacity=".7"/>
+      <g fill="#5b3a2e"><ellipse cx="36" cy="38" rx="5" ry="4"/><ellipse cx="60" cy="32" rx="4" ry="3.5"/><ellipse cx="64" cy="56" rx="5" ry="4"/><ellipse cx="42" cy="62" rx="4.5" ry="4"/><ellipse cx="52" cy="47" rx="3" ry="2.6"/><ellipse cx="30" cy="54" rx="3" ry="2.6"/><ellipse cx="56" cy="72" rx="3.5" ry="3"/></g>`),
+  },
+  {
+    id: 'icecream',
+    label: 'mint cone',
+    svg: svg(`<path d="M32 50 L50 94 L68 50Z" fill="#e4b77f" stroke="#5b3a2e" stroke-width="3" stroke-linejoin="round"/>
+      <path d="M38 58 L60 70 M42 70 L56 62 M46 80 L54 76" stroke="#b98450" stroke-width="2.5" stroke-linecap="round"/>
+      <path d="M26 50 C22 30 38 16 50 16 C62 16 78 30 74 50 C68 54 62 48 56 54 C50 58 44 50 38 54 C32 56 28 52 26 50Z" fill="#9fe1d1" stroke="#5b3a2e" stroke-width="3" stroke-linejoin="round"/>
+      <g fill="#5b3a2e"><path d="M40 30l4 2-2 4z"/><path d="M56 26l4 3-4 2z"/><path d="M60 40l3 4-4 0z"/><path d="M44 42l4-1 0 4z"/></g>
+      <path d="M58 22 C64 16 70 18 72 24" fill="none" stroke="#5b3a2e" stroke-width="3" stroke-linecap="round"/><circle cx="72" cy="26" r="5" fill="#d9283a" stroke="#5b3a2e" stroke-width="3"/>`),
+  },
+  {
+    id: 'button',
+    label: 'sewing button',
+    svg: svg(`<circle cx="50" cy="50" r="38" fill="#9fe1d1" stroke="#5b3a2e" stroke-width="3"/>
+      <circle cx="50" cy="50" r="28" fill="none" stroke="#5b3a2e" stroke-width="2" stroke-dasharray="4 5"/>
+      <g fill="#fff8ec" stroke="#5b3a2e" stroke-width="2.5"><circle cx="41" cy="41" r="5"/><circle cx="59" cy="41" r="5"/><circle cx="41" cy="59" r="5"/><circle cx="59" cy="59" r="5"/></g>
+      <path d="M41 41 L59 59 M59 41 L41 59" stroke="#5b3a2e" stroke-width="2.5" stroke-linecap="round"/>`),
+  },
+  {
+    id: 'musicnote',
+    label: 'choco note',
+    svg: svg(`<path d="M38 22 L82 12 L82 66" fill="none" stroke="#5b3a2e" stroke-width="7" stroke-linejoin="round" stroke-linecap="round"/>
+      <path d="M38 22 L38 76" fill="none" stroke="#5b3a2e" stroke-width="7" stroke-linecap="round"/>
+      <path d="M38 34 L82 24" stroke="#5b3a2e" stroke-width="7" stroke-linecap="round"/>
+      <ellipse cx="27" cy="77" rx="14" ry="10" fill="#6b4334" stroke="#4a2f25" stroke-width="3" transform="rotate(-18 27 77)"/>
+      <ellipse cx="71" cy="67" rx="14" ry="10" fill="#6b4334" stroke="#4a2f25" stroke-width="3" transform="rotate(-18 71 67)"/>
+      <path d="M20 72 C22 69 26 68 29 69" stroke="#bfeee2" stroke-width="2.5" fill="none" stroke-linecap="round"/>`),
+  },
+  {
+    id: 'teacup',
+    label: 'teacup',
+    svg: svg(`<path d="M18 38 L72 38 C72 64 62 80 45 80 C28 80 18 64 18 38Z" fill="#fff8ec" stroke="#5b3a2e" stroke-width="3" stroke-linejoin="round"/>
+      <path d="M72 46 C86 44 88 62 70 64" fill="none" stroke="#5b3a2e" stroke-width="3"/>
+      <ellipse cx="45" cy="38" rx="27" ry="6" fill="#9fe1d1" stroke="#5b3a2e" stroke-width="3"/>
+      <g fill="#5b3a2e" opacity=".85"><circle cx="30" cy="54" r="2.4"/><circle cx="42" cy="62" r="2.4"/><circle cx="56" cy="54" r="2.4"/><circle cx="48" cy="72" r="2.4"/><circle cx="34" cy="68" r="2.4"/></g>
+      <ellipse cx="46" cy="86" rx="34" ry="6" fill="#9fe1d1" stroke="#5b3a2e" stroke-width="3"/>
+      <path d="M38 26 C34 20 42 16 38 10 M50 26 C46 20 54 16 50 10" fill="none" stroke="#b9a4a0" stroke-width="2.5" stroke-linecap="round"/>`),
+  },
+)
+
 export const STICKER_BY_ID = Object.fromEntries(STICKERS.map((s) => [s.id, s]))
 
 export function stickerUrl(id: string): string {

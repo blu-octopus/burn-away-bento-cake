@@ -73,8 +73,8 @@ export const LANDING = {
 /** The maker's steps, in order. `chef` is what the capy baker says on that step. */
 export const STEP_COPY = {
   bake: { label: 'bake', chef: 'first, pick a shape and a frosting ♡' },
-  secret: { label: 'secret', chef: 'time to write your secret message! it stays hidden until they burn the cake open.' },
-  top: { label: 'cover', chef: 'now the cover — this sugar sheet is what they’ll burn away. make it cute!' },
+  secret: { label: 'secret', chef: 'the best part: write your secret under the cover. they’ll only see it once they burn it open!' },
+  top: { label: 'cover', chef: 'now dress up the top! this sugar sheet is the part they’ll burn away ♡' },
   decorate: { label: 'decorate', chef: 'bows! berries! sprinkles! tap a spot to dress it up.' },
   package: { label: 'package', chef: 'let’s box it up. a passcode or an unlock time is extra sneaky ♡' },
   send: { label: 'send', chef: 'all wrapped! who’s the lucky one?' },
@@ -124,7 +124,20 @@ export const RECEIVER = {
   bakeYourOwn: 'bake your own ♡',
 }
 
+export const SENT = {
+  title: 'my cakes',
+  intro: 'cakes you’ve sent from this browser. you’ll see a little ✓ once they burn yours open ♡',
+  empty: 'no cakes sent from this browser yet.',
+  opened: 'opened',
+  waiting: 'not opened yet',
+  copy: 'copy link',
+  copied: 'copied ♡',
+  forget: 'remove',
+  bake: 'bake a cake',
+}
+
 export const SEND = {
+  myCakes: 'see when they open it',
   uploading: 'tucking your photo in…',
   sealing: 'sealing the secret…',
   poster: 'snapping its portrait…',

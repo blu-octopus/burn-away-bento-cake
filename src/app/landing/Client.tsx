@@ -8,6 +8,7 @@ import { renderTop } from '@/lib/textures'
 import { stickerUrl } from '@/lib/art'
 import styles from './landing.module.css'
 import { LANDING } from '@/content/copy'
+import { Portal } from '@/components/ui/Portal'
 
 const HeroScene = dynamic(() => import('./HeroScene'), { ssr: false, loading: () => <div className={styles.heroPlaceholder}>🎂</div> })
 const Unboxing = dynamic(() => import('@/components/Unboxing').then((m) => m.Unboxing), { ssr: false })
@@ -124,9 +125,11 @@ export function Gallery() {
         <div className={styles.shelfLip} aria-hidden />
       </div>
       {trying && (
-        <div className={styles.modal}>
-          <Unboxing design={trying.design} secret={trying.secret} mode="demo" onClose={() => setTrying(null)} />
-        </div>
+        <Portal>
+          <div className={styles.modal} role="dialog" aria-modal="true" aria-label={`a ${trying.occasion} cake`}>
+            <Unboxing design={trying.design} secret={trying.secret} mode="demo" onClose={() => setTrying(null)} />
+          </div>
+        </Portal>
       )}
     </>
   )

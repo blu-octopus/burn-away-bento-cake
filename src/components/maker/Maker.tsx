@@ -14,6 +14,7 @@ import { BakeStation, DecorateStation, PackageStation, SecretStation, TopStation
 import { SendStation } from './SendStation'
 import { StampLayer } from './StampLayer'
 import { FlatCake } from '@/components/FlatCake'
+import { Portal } from '@/components/ui/Portal'
 import { MAKER, STEP_COPY } from '@/content/copy'
 import { CapyHint } from '@/components/ui/CapyHint'
 import { Ribbon } from '@/components/ui/Ribbon'
@@ -28,10 +29,11 @@ import styles from './Maker.module.css'
  * Each step's `chef` line is what the capy baker says while you're on it.
  */
 export const STEPS = [
+  // the outside of the cake first, then the secret underneath, then wrap it
   { id: 'bake', n: '1', ...STEP_COPY.bake },
-  { id: 'secret', n: '2', ...STEP_COPY.secret },
-  { id: 'top', n: '3', ...STEP_COPY.top },
-  { id: 'decorate', n: '4', ...STEP_COPY.decorate },
+  { id: 'top', n: '2', ...STEP_COPY.top },
+  { id: 'decorate', n: '3', ...STEP_COPY.decorate },
+  { id: 'secret', n: '4', ...STEP_COPY.secret },
   { id: 'package', n: '5', ...STEP_COPY.package },
   { id: 'send', n: '6', ...STEP_COPY.send },
 ] as const
@@ -261,7 +263,8 @@ export default function Maker() {
       </section>
 
       {preview && (
-        <div className={styles.previewModal}>
+        <Portal>
+        <div className={styles.previewModal} role="dialog" aria-modal="true" aria-label="preview">
           <Unboxing
             design={draft.useUnlock ? design : { ...design, pack: { ...design.pack, unlockAt: undefined } }}
             secret={draft.usePasscode && draft.passcode ? null : secret}
@@ -271,6 +274,7 @@ export default function Maker() {
             onClose={() => setPreview(false)}
           />
         </div>
+        </Portal>
       )}
     </div>
   )
