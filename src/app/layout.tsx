@@ -1,4 +1,5 @@
 import type { Metadata, Viewport } from 'next'
+import { SiteAnalytics } from '@/components/SiteAnalytics'
 import { fontVariables } from '@/lib/fonts'
 import './globals.css'
 
@@ -21,7 +22,7 @@ export const viewport: Viewport = {
   width: 'device-width',
   initialScale: 1,
   maximumScale: 1,
-  themeColor: '#ffd8ea',
+  themeColor: '#fff4e0',
 }
 
 export default function RootLayout({ children }: { children: React.ReactNode }) {
@@ -29,6 +30,7 @@ export default function RootLayout({ children }: { children: React.ReactNode }) 
     <html lang="en" className={fontVariables}>
       <body>
         {children}
+        <SiteAnalytics />
       </body>
     </html>
   )
